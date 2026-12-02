@@ -1,5 +1,7 @@
 # bianfu (蝙蝠)
 
+[![macOS (Apple Silicon)](https://github.com/cts961/bianfu/actions/workflows/macos.yml/badge.svg)](https://github.com/cts961/bianfu/actions/workflows/macos.yml)
+
 Bianfu ("bat") is a command-line toolkit for CSV data. It currently provides:
 
 - **`plot`** — draw a line chart in a native [GPUI](https://gpui.rs) window.
@@ -25,7 +27,10 @@ Bianfu ("bat") is a command-line toolkit for CSV data. It currently provides:
 
 On Linux, the runtime needs `libxkbcommon` and `libxcb`. `build.rs` creates
 linker aliases for systems that only ship the versioned `.so` files without the
-usual `-dev` symlinks. The project is currently tested on Linux.
+usual `-dev` symlinks. On macOS, install Xcode and its command-line tools; GPUI
+uses Metal.
+
+The project is tested on Linux and on Apple Silicon macOS (arm64) in CI.
 
 ## Install
 
