@@ -1,0 +1,22 @@
+[package]
+name = "bianfu"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "A command-line data plotting toolkit"
+license = "MIT"
+repository = "https://github.com/cts961/bianfu"
+readme = "README.md"
+keywords = ["csv", "plot", "chart", "gpui", "cli"]
+categories = ["command-line-utilities", "visualization"]
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+gpui = "0.2.2"
+tempfile = "3"
+
+# `xattr 0.2.3` (pulled in by GPUI) still references `libc::ENOATTR` on Linux.
+# That constant was removed in libc 0.2.190, so keep a compatible version.
+libc = "=0.2.189"
